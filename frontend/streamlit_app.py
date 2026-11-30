@@ -8,15 +8,10 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 from api import ApiCalls, fetch_models
-from consensus import (
-    classify_consensus,
-    compute_weighted_consensus,
-    f1_weights,
-)
 from constants import (
     EXAMPLES,
     RUN_COOLDOWN_SECONDS,
-    UNCERTAINTY_MARGIN,
+    USAGE_NOTICE,
     WEIGHT_AMPLIFICATION,
 )
 from presentation import (
@@ -77,7 +72,7 @@ def render_classification_results(snapshot: dict[str, Any], models_df: pd.DataFr
             + "."
         )
 
-    verdict = classify_consensus(weighted_score, margin=UNCERTAINTY_MARGIN)
+    verdict = snapshot["verdict"]
 
     st.markdown(
         f"Resultado del consenso entre todos los modelos: "
@@ -87,19 +82,22 @@ def render_classification_results(snapshot: dict[str, Any], models_df: pd.DataFr
 
     prob_col, agree_col = st.columns(2)
     prob_col.markdown(
-        metric_card("Probabilidad de bullying", f"{weighted_score * 100:.1f}%"),
+        metric_card("Proporción ponderada de votos", f"{weighted_score * 100:.1f}%"),
         unsafe_allow_html=True,
     )
     agree_col.markdown(
         metric_card("Acuerdo entre modelos", f"{agreement_pct:.1f}%"),
         unsafe_allow_html=True,
     )
-    st.progress(weighted_score, text="Probabilidad de bullying sobre el total ponderado")
-    st.caption("Consenso ponderado por F1: los modelos con mejor F1 pesan mas en el voto.")
+    st.progress(weighted_score, text="Proporción ponderada de votos a favor de bullying")
+    st.caption(
+        "Consenso ponderado por el F1 de validacion cruzada (out-of-fold): "
+        "los modelos con mejor F1 pesan mas en el voto."
+    )
 
     st.markdown("#### Regla de decision")
     card_cols = st.columns(3)
-    for col, card in zip(card_cols, decision_rule_cards()):
+    for col, card in zip(card_cols, decision_rule_cards(snapshot["margin"])):
         col.markdown(
             f'<div style="border:1px solid rgba(255,255,255,0.15);'
             f" border-radius:8px; padding:10px; text-align:center;"
@@ -175,7 +173,7 @@ def render_guide(models_df: pd.DataFrame) -> None:
         st.header("Consenso Ponderado por F1")
         st.markdown(
             "Horus combina las predicciones de 7 modelos asignando mayor peso "
-            "a aquellos con mejor F1-score en la decision final."
+            "a aquellos con mejor F1-score de validacion cruzada en la decision final."
         )
 
         st.code(
@@ -238,6 +236,7 @@ def main() -> None:
     st.set_page_config(page_title="Horus", page_icon="🧙‍♂️", layout="wide")
 
     st.title("Horus")
+    st.info(USAGE_NOTICE)
     st.write(
         "Horus es un modelo de clasificacion de texto que identifica si un texto es un caso "
         "de bullying o no."
@@ -309,10 +308,10 @@ def main() -> None:
                 if name not in {result["model"] for result in results}
             ]
 
-            weights = f1_weights(
-                {to_snake_case(name): float(f1) for name, f1 in models_df["f1"].items()}
-            )
-            weighted_score, majority, agreement_pct = compute_weighted_consensus(results, weights)
+            consensus: dict[str, Any] = response.get("consensus") or {}
+            if not consensus:
+                st.error("Error: el servidor no pudo calcular el consenso.")
+                st.stop()
             mean_time_ms = sum(result["inference_time_ms"] for result in results) / len(results)
             model_names = [
                 display_name_by_snake.get(result["model"], result["model"]) for result in results
@@ -327,9 +326,10 @@ def main() -> None:
                 "name_lookup": display_name_by_snake,
                 "failed_display_names": failed_display_names,
                 "model_options": ["Consenso ponderado"] + model_names,
-                "weighted_score": weighted_score,
-                "agreement_pct": agreement_pct,
-                "majority": majority,
+                "weighted_score": consensus["weighted_share"],
+                "agreement_pct": consensus["agreement_pct"],
+                "verdict": consensus["verdict"],
+                "margin": consensus["margin"],
                 "mean_time_ms": mean_time_ms,
             }
             st.session_state.pop("highlighted_model_selectbox", None)

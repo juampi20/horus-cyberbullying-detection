@@ -3,6 +3,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from app.services.consensus import build_consensus
 from app.services.metrics import MetricsFileError, MetricsService, get_metrics_service
 from app.services.normalization import NormalizationService, get_normalization_service
 from app.services.translation import (
@@ -19,6 +20,7 @@ from .schemas import (
     CompareItem,
     CompareResponse,
     CompareResult,
+    ConsensusResult,
     HealthResponse,
     Input,
 )
@@ -96,17 +98,24 @@ async def compare(
     manager: ManagerDep,
     translator: TranslationDep,
     normalizer: NormalizationDep,
+    metrics: MetricsDep,
 ) -> CompareResponse:
     text_normalized, used_fallback, translation_provider = await prepare_text(
         item, translator, normalizer
     )
     results, failed_models = manager.predict_all(text_normalized)
+    consensus = None
+    try:
+        consensus = ConsensusResult(**build_consensus(results, metrics.get_metrics()))
+    except MetricsFileError:
+        logger.error("Consensus skipped: metrics file is unavailable")
     return CompareResponse(
         results=[CompareResult(**result) for result in results],
         failed_models=failed_models,
         text_analyzed=text_normalized,
         used_fallback=used_fallback,
         translation_provider=translation_provider,
+        consensus=consensus,
     )
 
 

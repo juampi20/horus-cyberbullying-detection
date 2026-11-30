@@ -30,6 +30,7 @@ class MetricsService:
                         "f1": float(row["F1"]),
                         "recall": float(row["Recall"]),
                         "accuracy": float(row["Accuracy"]),
+                        "f1_oof": float(row["F1_OOF"]),
                     }
             return models_info
         except FileNotFoundError as exc:

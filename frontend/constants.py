@@ -4,9 +4,16 @@ from __future__ import annotations
 
 # --- Configuracion del consenso ---
 
+# Copia para la guia estatica: el veredicto lo decide backend/app/services/consensus.py.
 UNCERTAINTY_MARGIN: float = 0.05
 
 WEIGHT_AMPLIFICATION: float = 5.0
+
+# --- Aviso de uso ---
+
+USAGE_NOTICE: str = (
+    "Prototipo academico de investigacion: herramienta de apoyo, no usar para sancionar."
+)
 
 # --- Cooldown del boton de clasificacion ---
 

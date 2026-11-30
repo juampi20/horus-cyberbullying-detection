@@ -24,8 +24,8 @@ from app.services.translation import (
 )
 
 VALID_CSV = (
-    "Model,Precision,Recall,F1,Accuracy\n"
-    "XGBoost,0.908856183836819,0.7129835932752684,0.7990919409761634,0.7812384130515387\n"
+    "Model,Precision,Recall,F1,Accuracy,F1_OOF\n"
+    "XGBoost,0.908856183836819,0.7129835932752684,0.7990919409761634,0.7812384130515387,0.874\n"
 )
 
 
@@ -295,11 +295,20 @@ def test_metrics_service_ok(tmp_path) -> None:
         "f1": 0.7990919409761634,
         "recall": 0.7129835932752684,
         "accuracy": 0.7812384130515387,
+        "f1_oof": 0.874,
     }
 
 
 def test_metrics_service_file_not_found() -> None:
     service = MetricsService(metrics_path=Path("/nonexistent/metrics.csv"))
+    with pytest.raises(MetricsFileError):
+        service.get_metrics()
+
+
+def test_metrics_service_missing_f1_oof_column(tmp_path) -> None:
+    path = tmp_path / "metrics.csv"
+    path.write_text("Model,Precision,Recall,F1,Accuracy\nXGBoost,0.9,0.7,0.8,0.78\n")
+    service = MetricsService(metrics_path=path)
     with pytest.raises(MetricsFileError):
         service.get_metrics()
 
