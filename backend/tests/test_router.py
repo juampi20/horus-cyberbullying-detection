@@ -283,3 +283,44 @@ def test_info_missing_csv_500(client, monkeypatch):
     monkeypatch.setattr(metrics_service, "_metrics_path", Path("/nonexistent/models_results.csv"))
     resp = client.get("/api/v1/classification/info")
     assert resp.status_code == 500
+
+
+def test_compare_returns_backend_consensus(client):
+    resp = client.post(COMPARE_URL, json={"text": "you are worthless"})
+    assert resp.status_code == 200
+    consensus = resp.json()["consensus"]
+    assert consensus["verdict"] == "Bullying"
+    assert consensus["weighted_share"] == 1.0
+    assert consensus["agreement_pct"] == 100.0
+    assert consensus["margin"] == 0.05
+    assert consensus["weight_source"] == "f1_oof"
+    assert set(consensus["weights"]) == {r["model"] for r in resp.json()["results"]}
+
+
+def test_compare_consensus_skips_failed_models(client, monkeypatch):
+    from app.api.models import model_manager
+
+    original_predict = model_manager.predict
+
+    def flaky_predict(text, model_name):
+        if model_name == "xgboost":
+            raise RuntimeError("boom")
+        return original_predict(text, model_name)
+
+    monkeypatch.setattr(model_manager, "predict", flaky_predict)
+    consensus = client.post(COMPARE_URL, json={"text": "you are worthless"}).json()["consensus"]
+    assert "xgboost" not in consensus["weights"]
+    assert len(consensus["weights"]) == 6
+
+
+def test_compare_without_metrics_returns_results_and_null_consensus(client, monkeypatch):
+    monkeypatch.setattr(metrics_service, "_metrics_path", Path("/nonexistent/models_results.csv"))
+    resp = client.post(COMPARE_URL, json={"text": "you are worthless"})
+    assert resp.status_code == 200
+    assert len(resp.json()["results"]) == 7
+    assert resp.json()["consensus"] is None
+
+
+def test_info_includes_f1_oof(client):
+    body = client.get("/api/v1/classification/info").json()
+    assert 0 < body["Random Forest"]["f1_oof"] <= 1

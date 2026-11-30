@@ -1,0 +1,382 @@
+{
+  "seed": 42,
+  "original_split_leakage": {
+    "train_rows": 64779,
+    "test_rows": 16195,
+    "test_rows_with_text_in_train": 6066,
+    "test_rows_with_text_in_train_pct": 37.46,
+    "of_those_same_label_in_train": 5089,
+    "unique_test_texts_in_train": 5140
+  },
+  "deduplication": {
+    "rows_in": 80974,
+    "unique_texts": 59433,
+    "repeated_groups": 13351,
+    "rows_in_repeated_groups": 34892,
+    "contradictory_groups": 4363,
+    "rows_in_contradictory_groups": 15525,
+    "tied_groups_dropped": 2035,
+    "rows_in_tied_groups": 5206,
+    "contradictory_resolved_by_majority": 2328,
+    "rows_out": 57398,
+    "label_distribution_out": {
+      "1": 38760,
+      "0": 18638
+    }
+  },
+  "new_split": {
+    "train_rows": 45918,
+    "test_rows": 11480,
+    "train_labels": {
+      "1": 31008,
+      "0": 14910
+    },
+    "test_labels": {
+      "1": 7752,
+      "0": 3728
+    },
+    "normalized_text_overlap": 0
+  },
+  "models": [
+    {
+      "Model": "Logistic Regression",
+      "Precision": 0.8932089846315513,
+      "Recall": 0.8771929824561403,
+      "F1": 0.885128538887081,
+      "Accuracy": 0.8462543554006968,
+      "F1_OOF": 0.8793195973525443,
+      "F1_OOF_fold_mean": 0.8793117393700299,
+      "F1_OOF_fold_std": 0.003261577674486308,
+      "confusion_matrix_test": [
+        [
+          2915,
+          813
+        ],
+        [
+          952,
+          6800
+        ]
+      ],
+      "hyperparameters": {
+        "C": "1.0",
+        "class_weight": "None",
+        "dual": "False",
+        "fit_intercept": "True",
+        "intercept_scaling": "1",
+        "l1_ratio": "None",
+        "max_iter": "1000",
+        "multi_class": "'auto'",
+        "n_jobs": "None",
+        "penalty": "'l2'",
+        "random_state": "42",
+        "solver": "'lbfgs'",
+        "tol": "0.0001",
+        "verbose": "0",
+        "warm_start": "False"
+      },
+      "tfidf_vocabulary_size": 33920,
+      "oof_seconds": 8.2,
+      "fit_seconds": 0.9,
+      "test_batch_seconds": 0.1,
+      "latency_ms_p50": 0.42,
+      "latency_ms_p95": 0.716
+    },
+    {
+      "Model": "Multinomial Naive Bayes",
+      "Precision": 0.7481113320079523,
+      "Recall": 0.9708462332301342,
+      "F1": 0.8450482820570402,
+      "Accuracy": 0.759581881533101,
+      "F1_OOF": 0.8406877110720367,
+      "F1_OOF_fold_mean": 0.8406861052137593,
+      "F1_OOF_fold_std": 0.0020333528471362305,
+      "confusion_matrix_test": [
+        [
+          1194,
+          2534
+        ],
+        [
+          226,
+          7526
+        ]
+      ],
+      "hyperparameters": {
+        "alpha": "1.0",
+        "class_prior": "None",
+        "fit_prior": "True",
+        "force_alpha": "'warn'"
+      },
+      "tfidf_vocabulary_size": 33920,
+      "oof_seconds": 0.8,
+      "fit_seconds": 0.4,
+      "test_batch_seconds": 0.11,
+      "latency_ms_p50": 0.687,
+      "latency_ms_p95": 1.192
+    },
+    {
+      "Model": "Support Vector Machine (Linear Kernel)",
+      "Precision": 0.9054726368159204,
+      "Recall": 0.8686790505675954,
+      "F1": 0.8866943182566331,
+      "Accuracy": 0.8500871080139373,
+      "F1_OOF": 0.8796041237113402,
+      "F1_OOF_fold_mean": 0.8795961817797939,
+      "F1_OOF_fold_std": 0.0027149415262623833,
+      "confusion_matrix_test": [
+        [
+          3025,
+          703
+        ],
+        [
+          1018,
+          6734
+        ]
+      ],
+      "hyperparameters": {
+        "C": "1.0",
+        "break_ties": "False",
+        "cache_size": "200",
+        "class_weight": "None",
+        "coef0": "0.0",
+        "decision_function_shape": "'ovr'",
+        "degree": "3",
+        "gamma": "'scale'",
+        "kernel": "'linear'",
+        "max_iter": "-1",
+        "probability": "True",
+        "random_state": "42",
+        "shrinking": "True",
+        "tol": "0.001",
+        "verbose": "False"
+      },
+      "tfidf_vocabulary_size": 33920,
+      "oof_seconds": 224.9,
+      "fit_seconds": 735.1,
+      "test_batch_seconds": 11.817,
+      "latency_ms_p50": 2.723,
+      "latency_ms_p95": 5.508
+    },
+    {
+      "Model": "Random Forest",
+      "Precision": 0.8985603838976273,
+      "Recall": 0.8695820433436533,
+      "F1": 0.8838337485249771,
+      "Accuracy": 0.8456445993031358,
+      "F1_OOF": 0.8815237593960229,
+      "F1_OOF_fold_mean": 0.8815198788882629,
+      "F1_OOF_fold_std": 0.0037744392416889255,
+      "confusion_matrix_test": [
+        [
+          2967,
+          761
+        ],
+        [
+          1011,
+          6741
+        ]
+      ],
+      "hyperparameters": {
+        "bootstrap": "True",
+        "ccp_alpha": "0.0",
+        "class_weight": "None",
+        "criterion": "'gini'",
+        "max_depth": "None",
+        "max_features": "'sqrt'",
+        "max_leaf_nodes": "None",
+        "max_samples": "None",
+        "min_impurity_decrease": "0.0",
+        "min_samples_leaf": "1",
+        "min_samples_split": "2",
+        "min_weight_fraction_leaf": "0.0",
+        "n_estimators": "100",
+        "n_jobs": "-1",
+        "oob_score": "False",
+        "random_state": "42",
+        "verbose": "0",
+        "warm_start": "False"
+      },
+      "tfidf_vocabulary_size": 33920,
+      "oof_seconds": 175.0,
+      "fit_seconds": 34.8,
+      "test_batch_seconds": 0.395,
+      "latency_ms_p50": 31.283,
+      "latency_ms_p95": 40.173
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Precision": 0.9267672993573457,
+      "Recall": 0.7999226006191951,
+      "F1": 0.8586858685868588,
+      "Accuracy": 0.822212543554007,
+      "F1_OOF": 0.8583989931208083,
+      "F1_OOF_fold_mean": 0.8583949246480438,
+      "F1_OOF_fold_std": 0.004166525976274117,
+      "confusion_matrix_test": [
+        [
+          3238,
+          490
+        ],
+        [
+          1551,
+          6201
+        ]
+      ],
+      "hyperparameters": {
+        "ccp_alpha": "0.0",
+        "criterion": "'friedman_mse'",
+        "init": "None",
+        "learning_rate": "0.1",
+        "loss": "'log_loss'",
+        "max_depth": "3",
+        "max_features": "None",
+        "max_leaf_nodes": "None",
+        "min_impurity_decrease": "0.0",
+        "min_samples_leaf": "1",
+        "min_samples_split": "2",
+        "min_weight_fraction_leaf": "0.0",
+        "n_estimators": "100",
+        "n_iter_no_change": "None",
+        "random_state": "42",
+        "subsample": "1.0",
+        "tol": "0.0001",
+        "validation_fraction": "0.1",
+        "verbose": "0",
+        "warm_start": "False"
+      },
+      "tfidf_vocabulary_size": 33920,
+      "oof_seconds": 36.2,
+      "fit_seconds": 27.9,
+      "test_batch_seconds": 0.094,
+      "latency_ms_p50": 0.507,
+      "latency_ms_p95": 0.809
+    },
+    {
+      "Model": "XGBoost",
+      "Precision": 0.9363301400147384,
+      "Recall": 0.8195304437564499,
+      "F1": 0.874045538969526,
+      "Accuracy": 0.8405052264808363,
+      "F1_OOF": 0.8742451276420532,
+      "F1_OOF_fold_mean": 0.8742409393281161,
+      "F1_OOF_fold_std": 0.002993483396141571,
+      "confusion_matrix_test": [
+        [
+          3296,
+          432
+        ],
+        [
+          1399,
+          6353
+        ]
+      ],
+      "hyperparameters": {
+        "objective": "'binary:logistic'",
+        "base_score": "None",
+        "booster": "None",
+        "callbacks": "None",
+        "colsample_bylevel": "None",
+        "colsample_bynode": "None",
+        "colsample_bytree": "None",
+        "device": "None",
+        "early_stopping_rounds": "None",
+        "enable_categorical": "False",
+        "eval_metric": "'logloss'",
+        "feature_types": "None",
+        "gamma": "None",
+        "grow_policy": "None",
+        "importance_type": "None",
+        "interaction_constraints": "None",
+        "learning_rate": "None",
+        "max_bin": "None",
+        "max_cat_threshold": "None",
+        "max_cat_to_onehot": "None",
+        "max_delta_step": "None",
+        "max_depth": "None",
+        "max_leaves": "None",
+        "min_child_weight": "None",
+        "missing": "nan",
+        "monotone_constraints": "None",
+        "multi_strategy": "None",
+        "n_estimators": "None",
+        "n_jobs": "-1",
+        "num_parallel_tree": "None",
+        "random_state": "42",
+        "reg_alpha": "None",
+        "reg_lambda": "None",
+        "sampling_method": "None",
+        "scale_pos_weight": "None",
+        "subsample": "None",
+        "tree_method": "None",
+        "validate_parameters": "None",
+        "verbosity": "None"
+      },
+      "tfidf_vocabulary_size": 33920,
+      "oof_seconds": 25.5,
+      "fit_seconds": 12.9,
+      "test_batch_seconds": 0.139,
+      "latency_ms_p50": 8.92,
+      "latency_ms_p95": 12.907
+    },
+    {
+      "Model": "Neural Network",
+      "Precision": 0.8955897980871413,
+      "Recall": 0.8697110423116615,
+      "F1": 0.8824607329842932,
+      "Accuracy": 0.8435540069686411,
+      "F1_OOF": 0.876595041322314,
+      "F1_OOF_fold_mean": 0.8766020648939407,
+      "F1_OOF_fold_std": 0.00274909794340411,
+      "confusion_matrix_test": [
+        [
+          2942,
+          786
+        ],
+        [
+          1010,
+          6742
+        ]
+      ],
+      "hyperparameters": {
+        "activation": "'relu'",
+        "alpha": "0.0001",
+        "batch_size": "'auto'",
+        "beta_1": "0.9",
+        "beta_2": "0.999",
+        "early_stopping": "True",
+        "epsilon": "1e-08",
+        "hidden_layer_sizes": "(150, 100, 50)",
+        "learning_rate": "'constant'",
+        "learning_rate_init": "0.001",
+        "max_fun": "15000",
+        "max_iter": "300",
+        "momentum": "0.9",
+        "n_iter_no_change": "10",
+        "nesterovs_momentum": "True",
+        "power_t": "0.5",
+        "random_state": "42",
+        "shuffle": "True",
+        "solver": "'adam'",
+        "tol": "0.0001",
+        "validation_fraction": "0.1",
+        "verbose": "False",
+        "warm_start": "False"
+      },
+      "tfidf_vocabulary_size": 33920,
+      "oof_seconds": 2127.2,
+      "fit_seconds": 784.9,
+      "test_batch_seconds": 0.202,
+      "latency_ms_p50": 0.957,
+      "latency_ms_p95": 1.601
+    }
+  ],
+  "environment": {
+    "python": "3.11.14",
+    "scikit_learn": "1.2.2",
+    "xgboost": "2.0.3",
+    "numpy": "1.26.4",
+    "pandas": "2.0.3",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 12
+  }
+}

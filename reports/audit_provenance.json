@@ -1,0 +1,53 @@
+{
+  "raw": {
+    "file": "cyberbullying.csv",
+    "sha256": "a32acca3bd959c69ab93d3e15d0eda78280f04c285d234965ac27cd9ec905940",
+    "size_bytes": 9780949,
+    "rows": 81417,
+    "columns": [
+      "tweet_text",
+      "cyberbullying_type"
+    ],
+    "label_distribution": {
+      "1": 49548,
+      "0": 31869
+    },
+    "exact_duplicate_rows": 19924,
+    "rows_with_repeated_text": 24207
+  },
+  "processed": {
+    "file": "cyberbullying_preprocessed.csv",
+    "sha256": "d6ef1d29943ce39feacf03c85fe2bf55f318436244c1000e195cbd68124bb2d9",
+    "rows": 80974,
+    "label_distribution": {
+      "1": 49376,
+      "0": 31598
+    },
+    "empty_text_preprocessed": 0
+  },
+  "raw_to_processed": {
+    "rows_dropped": 443,
+    "rows_dropped_by_label": {
+      "0": 271,
+      "1": 172
+    },
+    "rows_not_in_raw": 0,
+    "drop_rule": "00_normalize descarta las filas cuyo text_preprocessed queda vacio"
+  },
+  "duplicates_after_normalize": {
+    "rows_in": 80974,
+    "unique_texts": 59433,
+    "repeated_groups": 13351,
+    "rows_in_repeated_groups": 34892,
+    "contradictory_groups": 4363,
+    "rows_in_contradictory_groups": 15525,
+    "tied_groups_dropped": 2035,
+    "rows_in_tied_groups": 5206,
+    "contradictory_resolved_by_majority": 2328,
+    "rows_out": 57398,
+    "label_distribution_out": {
+      "1": 38760,
+      "0": 18638
+    }
+  }
+}

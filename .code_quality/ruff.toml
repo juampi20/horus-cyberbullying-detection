@@ -8,6 +8,8 @@ select = ["E", "F", "I", "UP", "B", "S"]
 [lint.per-file-ignores]
 "backend/tests/**" = ["S101"]
 "frontend/tests/**" = ["S101"]
+# Offline audit and figure scripts use assert as their own self-checks.
+"scripts/**" = ["S101"]
 
 [lint.isort]
 known-first-party = ["app"]

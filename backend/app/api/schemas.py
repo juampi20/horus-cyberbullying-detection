@@ -60,12 +60,23 @@ class CompareResult(BaseModel):
     model_version: str
 
 
+class ConsensusResult(BaseModel):
+    verdict: Literal["Bullying", "Not Bullying", "Uncertain"]
+    weighted_share: float = Field(..., ge=0, le=1)
+    agreement_pct: float = Field(..., ge=0, le=100)
+    margin: float
+    weights: dict[str, float]
+    weight_source: Literal["f1_oof"]
+
+
 class CompareResponse(BaseModel):
     results: list[CompareResult]
     failed_models: list[str] = Field(default_factory=list)
     text_analyzed: str
     used_fallback: bool
     translation_provider: str
+    # None si el archivo de metricas falta: los votos por modelo se devuelven igual.
+    consensus: ConsensusResult | None = None
 
 
 class HealthResponse(BaseModel):

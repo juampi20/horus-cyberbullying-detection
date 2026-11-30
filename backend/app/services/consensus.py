@@ -1,12 +1,11 @@
-"""Logica de consenso pura para la clasificacion de Horus."""
+"""Regla de consenso del producto: voto ponderado por F1 out-of-fold con banda de incertidumbre."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from constants import UNCERTAINTY_MARGIN, WEIGHT_AMPLIFICATION
-
-# --- Logica de consenso ---
+UNCERTAINTY_MARGIN: float = 0.05
+WEIGHT_AMPLIFICATION: float = 5.0
 
 
 def f1_weights(
@@ -72,3 +71,20 @@ def classify_consensus(
     if weighted_bullying_score < 0.5 - margin:
         return "Not Bullying"
     return "Uncertain"
+
+
+def build_consensus(
+    results: list[dict[str, Any]], metrics: dict[str, dict[str, float]]
+) -> dict[str, Any]:
+    """Pesos F1 OOF escalados sobre todos los modelos con metricas; votan los que respondieron."""
+    scale = f1_weights({name.lower().replace(" ", "_"): m["f1_oof"] for name, m in metrics.items()})
+    weights = {str(r["model"]): scale[str(r["model"])] for r in results if str(r["model"]) in scale}
+    weighted_share, _, agreement_pct = compute_weighted_consensus(results, weights)
+    return {
+        "verdict": classify_consensus(weighted_share),
+        "weighted_share": weighted_share,
+        "agreement_pct": agreement_pct,
+        "margin": UNCERTAINTY_MARGIN,
+        "weights": weights,
+        "weight_source": "f1_oof",
+    }

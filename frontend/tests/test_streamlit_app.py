@@ -29,3 +29,16 @@ def test_to_snake_case_lowercases_and_replaces_spaces(
     snake_case_converter, display_name: str, expected: str
 ) -> None:
     assert snake_case_converter(display_name) == expected
+
+
+def test_main_shows_the_usage_notice(snake_case_converter, monkeypatch) -> None:
+    import streamlit_app
+    from constants import USAGE_NOTICE
+
+    shown: list[str] = []
+    monkeypatch.setattr(streamlit_app.st, "info", lambda body, **kwargs: shown.append(body))
+    streamlit_app.main()
+
+    assert USAGE_NOTICE in shown
+    assert "herramienta de apoyo" in USAGE_NOTICE
+    assert "no usar para sancionar" in USAGE_NOTICE
