@@ -1,6 +1,7 @@
 streamlit==1.35.0
-streamlit-extras==0.4.3
 requests==2.32.2
+# streamlit 1.35 needs numpy<2, and pyarrow>=20 needs numpy>=2 without declaring it.
+pyarrow==19.0.1
 
 # Tests
 pytest==8.4.2
