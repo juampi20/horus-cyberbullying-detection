@@ -1,0 +1,28 @@
+{
+  "Larxel": {
+    "rows": 49671,
+    "consistent": 48645,
+    "inconsistent": 1026,
+    "texts_with_both_labels_in_source": 3355,
+    "positive_rows": 39962
+  },
+  "Zaidi": {
+    "rows": 24750,
+    "consistent": 21371,
+    "inconsistent": 3379,
+    "texts_with_both_labels_in_source": 83,
+    "positive_rows": 6573
+  },
+  "Waseem": {
+    "rows": 2787,
+    "consistent": 2766,
+    "inconsistent": 21,
+    "texts_with_both_labels_in_source": 0,
+    "positive_rows": 558
+  },
+  "total": {
+    "raw_rows": 81417,
+    "attributed_rows": 77208,
+    "inconsistent": 4426
+  }
+}

@@ -8,6 +8,8 @@ data/raw/*
 # Local agent infrastructure
 .atl/
 odd/
+# Thesis documents and editing tools (local only, see README)
+docs/
 .pi-theme.json
 
 # CodeGraph local index (agent infrastructure)
@@ -16,8 +18,6 @@ odd/
 # Gentle AI local agent state
 .pi/
 
-# Generated figures (managed locally)
-figures/
 
 # macOS
 .DS_Store
@@ -219,6 +219,8 @@ pyrightconfig.json
 [Ll]ib64
 [Ll]ocal
 [Ss]cripts
+# The virtualenv rule above also matched the project's own scripts folder.
+!/scripts/
 pyvenv.cfg
 pip-selfcheck.json
 
@@ -243,3 +245,6 @@ ipython_config.py
 
 
 # End of https://www.toptal.com/developers/gitignore/api/pycharm+all,python,venv
+
+# Per-model cache of scripts/train_models.py; a fresh clone must retrain.
+reports/models/

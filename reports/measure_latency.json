@@ -1,0 +1,64 @@
+{
+  "scope": "TestClient en proceso, traduccion reemplazada por identidad",
+  "texts": "200 textos del conjunto de prueba de a02 (semilla 42)",
+  "warmup_requests": 10,
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "python": "3.11.14",
+  "endpoints": {
+    "GET /healthcheck": {
+      "requests": 200,
+      "status_codes": {
+        "200": 200
+      },
+      "p50_ms": 2.34,
+      "p95_ms": 2.98,
+      "max_ms": 18.21
+    },
+    "GET /info": {
+      "requests": 200,
+      "status_codes": {
+        "200": 200
+      },
+      "p50_ms": 2.55,
+      "p95_ms": 3.05,
+      "max_ms": 3.9
+    },
+    "POST /predict (random_forest)": {
+      "requests": 200,
+      "status_codes": {
+        "200": 200
+      },
+      "p50_ms": 44.36,
+      "p95_ms": 47.4,
+      "max_ms": 109.98
+    },
+    "POST /predict (logistic_regression)": {
+      "requests": 200,
+      "status_codes": {
+        "200": 200
+      },
+      "p50_ms": 10.94,
+      "p95_ms": 12.34,
+      "max_ms": 19.84
+    },
+    "POST /predict (neural_network)": {
+      "requests": 200,
+      "status_codes": {
+        "200": 200
+      },
+      "p50_ms": 11.19,
+      "p95_ms": 12.87,
+      "max_ms": 37.1
+    },
+    "POST /compare (7 modelos)": {
+      "requests": 200,
+      "status_codes": {
+        "200": 200
+      },
+      "p50_ms": 99.13,
+      "p95_ms": 105.66,
+      "max_ms": 146.57
+    }
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "reproduction_full_csv": {
+    "rows": 80974,
+    "mean_words_by_class": {
+      "0": 6.21,
+      "1": 10.87
+    },
+    "pearson_label_n_words": 0.3642,
+    "pearson_label_n_chars": 0.3667,
+    "vocabulary": {
+      "class_0_terms": 18983,
+      "class_1_terms": 32455,
+      "union_terms": 38713,
+      "shared_terms": 12725,
+      "exclusive_terms": 25988,
+      "jaccard_types": 0.3287,
+      "exclusive_share_of_types": 0.6713,
+      "token_mass_in_shared_terms": {
+        "0": 0.9481,
+        "1": 0.9133
+      },
+      "weighted_jaccard_frequency": 0.4437
+    },
+    "negation_doc_pct_by_class": {
+      "0": 22.89,
+      "1": 33.9
+    },
+    "colloquial_terms_doc_pct_by_class": {
+      "hate": {
+        "0": 8.97,
+        "1": 5.3
+      },
+      "damn": {
+        "0": 7.06,
+        "1": 2.37
+      },
+      "suck": {
+        "0": 5.11,
+        "1": 2.02
+      },
+      "think": {
+        "0": 4.63,
+        "1": 5.41
+      },
+      "know": {
+        "0": 3.97,
+        "1": 5.2
+      },
+      "good": {
+        "0": 3.95,
+        "1": 3.0
+      }
+    }
+  },
+  "corrected_train_only": {
+    "rows": 45918,
+    "mean_words_by_class": {
+      "0": 6.3,
+      "1": 12.03
+    },
+    "pearson_label_n_words": 0.4049,
+    "pearson_label_n_chars": 0.4038,
+    "vocabulary": {
+      "class_0_terms": 15067,
+      "class_1_terms": 28100,
+      "union_terms": 33924,
+      "shared_terms": 9243,
+      "exclusive_terms": 24681,
+      "jaccard_types": 0.2725,
+      "exclusive_share_of_types": 0.7275,
+      "token_mass_in_shared_terms": {
+        "0": 0.9244,
+        "1": 0.8863
+      },
+      "weighted_jaccard_frequency": 0.4022
+    },
+    "negation_doc_pct_by_class": {
+      "0": 22.96,
+      "1": 35.97
+    },
+    "colloquial_terms_doc_pct_by_class": {
+      "hate": {
+        "0": 7.87,
+        "1": 4.29
+      },
+      "damn": {
+        "0": 6.52,
+        "1": 1.39
+      },
+      "suck": {
+        "0": 4.34,
+        "1": 1.04
+      },
+      "think": {
+        "0": 4.65,
+        "1": 5.98
+      },
+      "know": {
+        "0": 3.82,
+        "1": 5.61
+      },
+      "good": {
+        "0": 4.06,
+        "1": 3.11
+      }
+    }
+  },
+  "idf_train_only": {
+    "train_docs": 45918,
+    "terms": {
+      "bully": {
+        "idf": 2.88,
+        "doc_pct_from_idf": 15.19,
+        "doc_pct_observed": 15.19
+      },
+      "school": {
+        "idf": 2.97,
+        "doc_pct_from_idf": 13.89,
+        "doc_pct_observed": 13.89
+      },
+      "fuck": {
+        "idf": 3.29,
+        "doc_pct_from_idf": 10.16,
+        "doc_pct_observed": 10.16
+      },
+      "nazis": {
+        "idf": 11.04,
+        "doc_pct_from_idf": 0.0,
+        "doc_pct_observed": 0.0
+      },
+      "naziism": {
+        "idf": 11.04,
+        "doc_pct_from_idf": 0.0,
+        "doc_pct_observed": 0.0
+      }
+    }
+  },
+  "ablation": {
+    "classifier": "LogisticRegression(max_iter=1000), mismo esquema que el modelo de la tesis",
+    "majority_baseline": {
+      "predicts": "1 para todos los textos",
+      "f1_oof": 0.8062,
+      "f1_test": 0.8062,
+      "roc_auc_test": 0.5,
+      "balanced_accuracy_test": 0.5,
+      "train_positive_share": 0.6753
+    },
+    "length_only": {
+      "f1_oof": 0.8094,
+      "f1_oof_fold_std": 0.0037,
+      "f1_test": 0.8051,
+      "roc_auc_oof": 0.7766,
+      "roc_auc_test": 0.7741,
+      "balanced_accuracy_test": 0.6541
+    },
+    "tfidf": {
+      "f1_oof": 0.8793,
+      "f1_oof_fold_std": 0.0033,
+      "f1_test": 0.8851,
+      "roc_auc_oof": 0.9126,
+      "roc_auc_test": 0.9168,
+      "balanced_accuracy_test": 0.8296
+    },
+    "tfidf_without_negation_mark": {
+      "f1_oof": 0.8807,
+      "f1_oof_fold_std": 0.0038,
+      "f1_test": 0.8863,
+      "roc_auc_oof": 0.9133,
+      "roc_auc_test": 0.9175,
+      "balanced_accuracy_test": 0.8316
+    },
+    "tfidf_plus_length": {
+      "f1_oof": 0.8794,
+      "f1_oof_fold_std": 0.0037,
+      "f1_test": 0.8831,
+      "roc_auc_oof": 0.9161,
+      "roc_auc_test": 0.9179,
+      "balanced_accuracy_test": 0.829
+    },
+    "tfidf_test_f1_by_length_quartile": {
+      "Q1": {
+        "words_range": [
+          1,
+          5
+        ],
+        "rows": 2935,
+        "positive_share": 0.4061,
+        "f1_tfidf": 0.6789
+      },
+      "Q2": {
+        "words_range": [
+          6,
+          9
+        ],
+        "rows": 3449,
+        "positive_share": 0.6196,
+        "f1_tfidf": 0.8386
+      },
+      "Q3": {
+        "words_range": [
+          10,
+          13
+        ],
+        "rows": 2319,
+        "positive_share": 0.7439,
+        "f1_tfidf": 0.9117
+      },
+      "Q4": {
+        "words_range": [
+          14,
+          318
+        ],
+        "rows": 2777,
+        "positive_share": 0.9716,
+        "f1_tfidf": 0.9898
+      }
+    }
+  },
+  "corrected_train_only_terms_and_length": {
+    "rows": 45918,
+    "median_words_by_class": {
+      "0": 6.0,
+      "1": 10.0
+    },
+    "max_words_by_class": {
+      "0": 119,
+      "1": 271
+    },
+    "top_words_by_class": {
+      "0": [
+        {
+          "word": "hate",
+          "count": 1221
+        },
+        {
+          "word": "like",
+          "count": 1059
+        },
+        {
+          "word": "damn",
+          "count": 982
+        },
+        {
+          "word": "think",
+          "count": 709
+        },
+        {
+          "word": "suck",
+          "count": 657
+        },
+        {
+          "word": "good",
+          "count": 624
+        },
+        {
+          "word": "ass",
+          "count": 611
+        },
+        {
+          "word": "know",
+          "count": 600
+        },
+        {
+          "word": "people",
+          "count": 597
+        },
+        {
+          "word": "go",
+          "count": 578
+        },
+        {
+          "word": "laugh",
+          "count": 577
+        },
+        {
+          "word": "love",
+          "count": 574
+        },
+        {
+          "word": "get",
+          "count": 545
+        },
+        {
+          "word": "loud",
+          "count": 545
+        },
+        {
+          "word": "time",
+          "count": 524
+        },
+        {
+          "word": "want",
+          "count": 510
+        },
+        {
+          "word": "fuck",
+          "count": 449
+        },
+        {
+          "word": "bully",
+          "count": 407
+        },
+        {
+          "word": "day",
+          "count": 393
+        },
+        {
+          "word": "thing",
+          "count": 389
+        }
+      ],
+      "1": [
+        {
+          "word": "bully",
+          "count": 7463
+        },
+        {
+          "word": "school",
+          "count": 6929
+        },
+        {
+          "word": "fuck",
+          "count": 4704
+        },
+        {
+          "word": "like",
+          "count": 4450
+        },
+        {
+          "word": "girl",
+          "count": 4334
+        },
+        {
+          "word": "high",
+          "count": 4069
+        },
+        {
+          "word": "joke",
+          "count": 3914
+        },
+        {
+          "word": "nigger",
+          "count": 3828
+        },
+        {
+          "word": "dumb",
+          "count": 3778
+        },
+        {
+          "word": "people",
+          "count": 3761
+        },
+        {
+          "word": "rape",
+          "count": 3404
+        },
+        {
+          "word": "gay",
+          "count": 3345
+        },
+        {
+          "word": "muslim",
+          "count": 2640
+        },
+        {
+          "word": "idiot",
+          "count": 2610
+        },
+        {
+          "word": "woman",
+          "count": 2439
+        },
+        {
+          "word": "ass",
+          "count": 2271
+        },
+        {
+          "word": "black",
+          "count": 2198
+        },
+        {
+          "word": "bitch",
+          "count": 2045
+        },
+        {
+          "word": "think",
+          "count": 1994
+        },
+        {
+          "word": "say",
+          "count": 1937
+        }
+      ]
+    },
+    "log_odds": {
+      "alpha": 0.5,
+      "formula": "ln(p1/p0), pc = (frec_c + alpha) / (total_tokens_c + alpha)",
+      "top_class_1": [
+        {
+          "token": "nigger",
+          "freq_class_0": 0,
+          "freq_class_1": 3828,
+          "log_odds": 7.564
+        },
+        {
+          "token": "hindu",
+          "freq_class_0": 0,
+          "freq_class_1": 305,
+          "log_odds": 5.036
+        },
+        {
+          "token": "feminazi",
+          "freq_class_0": 0,
+          "freq_class_1": 223,
+          "log_odds": 4.723
+        },
+        {
+          "token": "colored",
+          "freq_class_0": 0,
+          "freq_class_1": 201,
+          "log_odds": 4.62
+        },
+        {
+          "token": "doxe",
+          "freq_class_0": 0,
+          "freq_class_1": 199,
+          "log_odds": 4.61
+        },
+        {
+          "token": "negro",
+          "freq_class_0": 1,
+          "freq_class_1": 438,
+          "log_odds": 4.298
+        },
+        {
+          "token": "lesbian",
+          "freq_class_0": 0,
+          "freq_class_1": 129,
+          "log_odds": 4.177
+        },
+        {
+          "token": "blm",
+          "freq_class_0": 0,
+          "freq_class_1": 99,
+          "log_odds": 3.914
+        },
+        {
+          "token": "pakistani",
+          "freq_class_0": 0,
+          "freq_class_1": 73,
+          "log_odds": 3.611
+        },
+        {
+          "token": "not_racist",
+          "freq_class_0": 0,
+          "freq_class_1": 72,
+          "log_odds": 3.597
+        },
+        {
+          "token": "terrorism",
+          "freq_class_0": 6,
+          "freq_class_1": 925,
+          "log_odds": 3.579
+        },
+        {
+          "token": "cyberstalke",
+          "freq_class_0": 0,
+          "freq_class_1": 70,
+          "log_odds": 3.569
+        },
+        {
+          "token": "preach",
+          "freq_class_0": 0,
+          "freq_class_1": 70,
+          "log_odds": 3.569
+        },
+        {
+          "token": "biden",
+          "freq_class_0": 0,
+          "freq_class_1": 69,
+          "log_odds": 3.555
+        },
+        {
+          "token": "congress",
+          "freq_class_0": 0,
+          "freq_class_1": 67,
+          "log_odds": 3.526
+        }
+      ],
+      "top_class_0": [
+        {
+          "token": "bhut",
+          "freq_class_0": 21,
+          "freq_class_1": 0,
+          "log_odds": -5.141
+        },
+        {
+          "token": "yew",
+          "freq_class_0": 16,
+          "freq_class_1": 0,
+          "log_odds": -4.876
+        },
+        {
+          "token": "ypg",
+          "freq_class_0": 16,
+          "freq_class_1": 0,
+          "log_odds": -4.876
+        },
+        {
+          "token": "beatdown",
+          "freq_class_0": 11,
+          "freq_class_1": 0,
+          "log_odds": -4.515
+        },
+        {
+          "token": "definantly",
+          "freq_class_0": 11,
+          "freq_class_1": 0,
+          "log_odds": -4.515
+        },
+        {
+          "token": "pesh",
+          "freq_class_0": 11,
+          "freq_class_1": 0,
+          "log_odds": -4.515
+        },
+        {
+          "token": "shaz",
+          "freq_class_0": 11,
+          "freq_class_1": 0,
+          "log_odds": -4.515
+        },
+        {
+          "token": "blackberry",
+          "freq_class_0": 10,
+          "freq_class_1": 0,
+          "log_odds": -4.424
+        },
+        {
+          "token": "cheyenne",
+          "freq_class_0": 10,
+          "freq_class_1": 0,
+          "log_odds": -4.424
+        },
+        {
+          "token": "jac",
+          "freq_class_0": 10,
+          "freq_class_1": 0,
+          "log_odds": -4.424
+        },
+        {
+          "token": "liver",
+          "freq_class_0": 10,
+          "freq_class_1": 0,
+          "log_odds": -4.424
+        },
+        {
+          "token": "spatchcock",
+          "freq_class_0": 10,
+          "freq_class_1": 0,
+          "log_odds": -4.424
+        },
+        {
+          "token": "ypj",
+          "freq_class_0": 9,
+          "freq_class_1": 0,
+          "log_odds": -4.324
+        },
+        {
+          "token": "disneyland",
+          "freq_class_0": 8,
+          "freq_class_1": 0,
+          "log_odds": -4.213
+        },
+        {
+          "token": "lovee",
+          "freq_class_0": 8,
+          "freq_class_1": 0,
+          "log_odds": -4.213
+        }
+      ]
+    },
+    "identity_terms": {
+      "muslim": {
+        "texts_with_term": 2389,
+        "texts_bullying": 2312,
+        "pct_bullying": 96.8
+      },
+      "gay": {
+        "texts_with_term": 3260,
+        "texts_bullying": 3107,
+        "pct_bullying": 95.3
+      },
+      "girl": {
+        "texts_with_term": 4069,
+        "texts_bullying": 3863,
+        "pct_bullying": 94.9
+      },
+      "woman": {
+        "texts_with_term": 2348,
+        "texts_bullying": 2152,
+        "pct_bullying": 91.7
+      },
+      "lesbian": {
+        "texts_with_term": 120,
+        "texts_bullying": 120,
+        "pct_bullying": 100.0
+      },
+      "trans": {
+        "texts_with_term": 94,
+        "texts_bullying": 90,
+        "pct_bullying": 95.7
+      },
+      "jew": {
+        "texts_with_term": 38,
+        "texts_bullying": 32,
+        "pct_bullying": 84.2
+      },
+      "immigrant": {
+        "texts_with_term": 29,
+        "texts_bullying": 28,
+        "pct_bullying": 96.6
+      }
+    }
+  }
+}
