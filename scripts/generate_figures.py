@@ -1,10 +1,11 @@
-"""Genera la Figura 2, los diagramas de componentes y secuencia, el del proceso y las del EDA."""
+"""Genera las Figuras 2 y 7, los diagramas de componentes y secuencia, el proceso y el EDA."""
 
 from pathlib import Path
 
 import matplotlib
 import matplotlib.pyplot as plt
-from common import SEED
+import pandas as pd
+from common import MODELS_DIR, SEED
 from eda_ablation import load_split
 from matplotlib.patches import FancyBboxPatch
 from wordcloud import WordCloud
@@ -535,7 +536,71 @@ def figura_secuencia():
     _save(fig, "figura_secuencia.png")
 
 
+MODEL_NAMES_ES = {
+    "Logistic Regression": "Regresión Logística",
+    "Multinomial Naive Bayes": "Naive Bayes Multinomial",
+    "Support Vector Machine (Linear Kernel)": "SVM lineal",
+    "Random Forest": "Random Forest",
+    "Gradient Boosting": "Gradient Boosting",
+    "XGBoost": "XGBoost",
+    "Neural Network": "Perceptrón Multicapa",
+}
+METRICS = [
+    ("Precision", "#2e4a7d"),
+    ("Recall", "#e0a458"),
+    ("F1", "#5b8cc4"),
+    ("Accuracy", "#9c6b98"),
+]
+
+
+def figura_7_metricas():
+    """Metricas de prueba de los siete modelos, ordenadas por F1, desde models_results.csv."""
+    results = pd.read_csv(MODELS_DIR / "models_results.csv").sort_values("F1")
+    assert set(results["Model"]) == set(MODEL_NAMES_ES), (
+        "models_results.csv no tiene los siete modelos"
+    )
+    fig, ax = plt.subplots(figsize=(10, 7))
+    height = 0.2
+    for k, (metric, color) in enumerate(METRICS):
+        ys = [i + (k - 1.5) * height for i in range(len(results))]
+        label = "F1-Score" if metric == "F1" else metric
+        ax.barh(ys, results[metric], height=height, color=color, label=label)
+        for y, value in zip(ys, results[metric]):
+            ax.text(
+                value + 0.003,
+                y,
+                f"{value:.3f}".replace(".", ","),
+                va="center",
+                fontsize=7.5,
+                color=NAVY,
+            )
+    ax.set_yticks(range(len(results)))
+    ax.set_yticklabels([MODEL_NAMES_ES[m] for m in results["Model"]], fontsize=10)
+    ax.set_xlim(0.6, 1.0)
+    ax.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0])
+    ax.xaxis.set_major_formatter(lambda x, _: f"{x:.1f}".replace(".", ","))
+    ax.set_xlabel(
+        "Valor de la métrica en el conjunto de prueba (el eje comienza en 0,6)", fontsize=10
+    )
+    ax.grid(axis="x", color="#dddddd", linewidth=0.6)
+    ax.set_axisbelow(True)
+    handles, labels = ax.get_legend_handles_labels()
+    ax.legend(
+        handles[::-1],
+        labels[::-1],
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.0),
+        ncol=4,
+        fontsize=9,
+        frameon=False,
+    )
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    _save(fig, "figura_7_metricas.png")
+
+
 def main():
+    figura_7_metricas()
     figura_2_pipeline()
     figura_componentes()
     figura_secuencia()

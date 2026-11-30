@@ -80,7 +80,7 @@ Cada script escribe su resultado en [`reports/`](reports/):
 | `eda_ablation.py` | Relectura del análisis exploratorio y ablación de longitud y negación | `eda_ablation.json` |
 | `check_eda_ablation.py` | Comprueba `eda_ablation.py` con un corpus mínimo calculado a mano | salida por consola |
 | `measure_latency.py` | Latencia p50 y p95 por endpoint del backend | `measure_latency.json` |
-| `generate_figures.py` | Figuras de la tesis: proceso de investigación, longitud por clase, nubes de palabras, componentes y secuencia de una clasificación | `figures/*.png` |
+| `generate_figures.py` | Figuras de la tesis: proceso de investigación, longitud por clase, nubes de palabras, métricas de los siete modelos, componentes y secuencia de una clasificación | `figures/*.png` |
 
 `common.py` reúne las rutas, la semilla, la deduplicación y la definición de
 los modelos que comparten los scripts.
