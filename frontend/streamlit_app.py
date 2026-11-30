@@ -186,7 +186,7 @@ def render_guide(models_df: pd.DataFrame) -> None:
         # 2. Interpretacion de Resultados: Etiqueta y Confianza
         st.header("Interpretacion de Resultados")
         st.markdown(
-            "- **Etiqueta:** Prediccion individual de cada modelo (`Bullying` o `No Bullying`).\n"
+            "- **Etiqueta:** Prediccion individual de cada modelo (`Acoso` o `No acoso`).\n"
             "- **Confianza:** Grado de certeza (0% - 100%) que asigna el modelo a su etiqueta."
         )
 
@@ -210,9 +210,9 @@ def render_guide(models_df: pd.DataFrame) -> None:
             )
 
         st.markdown(
-            "- **< 45%:** No Bullying\n"
+            "- **< 45%:** No acoso\n"
             "- **45% – 55%:** Incierto (modelos divididos, resultado no concluyente)\n"
-            "- **> 55%:** Bullying"
+            "- **> 55%:** Acoso"
         )
 
         # 4. Metricas de Modelos Entrenados

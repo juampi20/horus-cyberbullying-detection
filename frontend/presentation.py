@@ -31,8 +31,8 @@ def color_bg(category: str) -> str:
     """Devuelve un tag HTML <mark> con color de fondo para la categoria dada."""
     Color = namedtuple("Color", ["bg"])
     formatting = {
-        "Bullying": Color(bg="#FF6347"),
-        "No Bullying": Color(bg="#90EE90"),
+        "Acoso": Color(bg="#FF6347"),
+        "No acoso": Color(bg="#90EE90"),
         "Incierto": Color(bg="#F0AD4E"),
     }
     colors = formatting.get(category, None)
@@ -58,9 +58,9 @@ def decision_rule_cards(margin: float = UNCERTAINTY_MARGIN) -> list[dict[str, st
     pct_low = (0.5 - margin) * 100
     pct_high = (0.5 + margin) * 100
     return [
-        {"label": "No Bullying", "range": f"< {pct_low:.1f}%"},
+        {"label": "No acoso", "range": f"< {pct_low:.1f}%"},
         {"label": "Incierto", "range": f"{pct_low:.1f}% – {pct_high:.1f}%"},
-        {"label": "Bullying", "range": f"> {pct_high:.1f}%"},
+        {"label": "Acoso", "range": f"> {pct_high:.1f}%"},
     ]
 
 

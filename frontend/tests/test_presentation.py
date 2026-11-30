@@ -20,7 +20,7 @@ from presentation import (
 def test_decision_rule_cards_menciona_los_tres_veredictos() -> None:
     cards = decision_rule_cards()
     labels = [c["label"] for c in cards]
-    assert labels == ["No Bullying", "Incierto", "Bullying"]
+    assert labels == ["No acoso", "Incierto", "Acoso"]
 
 
 @pytest.mark.parametrize(
@@ -79,8 +79,12 @@ def test_is_short_text_custom_min_words() -> None:
 # ---------------------------------------------------------------------------
 
 
+def test_display_category_bullying_en_espanol() -> None:
+    assert display_category("Bullying") == "Acoso"
+
+
 def test_display_category_not_bullying_en_espanol() -> None:
-    assert display_category("Not Bullying") == "No Bullying"
+    assert display_category("Not Bullying") == "No acoso"
 
 
 def test_display_category_incierto_se_mantiene() -> None:
@@ -97,17 +101,17 @@ def test_display_category_desconocida_pasa_igual() -> None:
 
 
 def test_color_bg_bullying_returns_mark_tag() -> None:
-    result = color_bg("Bullying")
+    result = color_bg("Acoso")
     assert "<mark" in result
     assert "FF6347" in result
-    assert "Bullying" in result
+    assert "Acoso" in result
 
 
 def test_color_bg_no_bullying_returns_mark_tag() -> None:
-    result = color_bg("No Bullying")
+    result = color_bg("No acoso")
     assert "<mark" in result
     assert "90EE90" in result
-    assert "No Bullying" in result
+    assert "No acoso" in result
 
 
 def test_color_bg_incierto_returns_mark_tag() -> None:
