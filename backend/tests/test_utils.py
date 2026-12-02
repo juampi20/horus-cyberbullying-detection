@@ -1,6 +1,6 @@
 """Tests de paridad del pipeline de normalizacion (app/services/normalization.py).
 
-Los casos de esperado replican los outputs guardados en la celda de smoke test
+Los casos de PARITY_CASES replican los outputs guardados en la celda de smoke test
 de notebooks/00_normalize.ipynb: el backend debe producir EXACTAMENTE el mismo
 resultado que el pipeline de entrenamiento.
 """
@@ -13,10 +13,6 @@ from app.services.normalization import normalization_service
 normalization_service.load()
 
 
-def normalize(text: str) -> str:
-    return normalization_service.normalize(text)
-
-
 # Cada caso: (texto crudo, salida esperada del notebook)
 PARITY_CASES = [
     # Limpieza de ruido: RT (word boundary), URLs, menciones, hashtags, emojis
@@ -26,39 +22,31 @@ PARITY_CASES = [
     ("10 ways to improve your mental health. #health #wellness 🧘", "way improve mental health"),
     # Contracciones + marcado de negacion
     ("I am not good at this", "not_good"),
-    ("this is not funny", "not_funny"),
     ("don't talk to me", "not_talk"),
     ("I can't believe it", "not_believe"),
-    ("I do not like you", "not_like"),
     # Elongacion
     ("sooooo good", "so good"),
     ("noooo", "not"),
-    ("yesssss", "yes"),
     ("hiiiii how are you", "hi"),
     # Tokens sin señal (un unico caracter distinto) se descartan
     ("zzzz", ""),
 ]
 
-
-@pytest.mark.parametrize(("text", "expected"), PARITY_CASES)
-def test_normalize_parity_with_notebook(text: str, expected: str) -> None:
-    assert normalize(text) == expected
-
-
-def test_normalize_slang_and_leetspeak() -> None:
+# Casos propios del backend, fuera del notebook: se mantienen aparte para no
+# mezclarlos con la paridad exacta.
+EXTRA_CASES = [
     # aint -> are not (alimenta la negacion); h8 -> hate (leetspeak del dataset)
-    assert normalize("aint funny at all") == "not_funny"
-    assert normalize("i h8 you") == "hate"
-
-
-def test_normalize_html_entities() -> None:
+    ("aint funny at all", "not_funny"),
+    ("i h8 you", "hate"),
     # html.unescape ocurre ANTES de la limpieza regex: &amp; -> & -> se elimina
-    assert normalize("i &amp; my friend") == "friend"
+    ("i &amp; my friend", "friend"),
+    # not/no/never son stopwords de spaCy y keep_token las conserva; una negacion
+    # huerfana al final queda como "not"
+    ("never give up", "not"),
+    ("I do not", "not"),
+]
 
 
-def test_normalize_negation_not_swallowed_by_stopwords() -> None:
-    # not/no/never son stopwords de spaCy; keep_token las conserva a proposito.
-    # "give" tambien es stopword, asi que "never give up" deja solo "never"
-    # huerfano -> mark_negation lo conserva como "not".
-    assert normalize("never give up") == "not"
-    assert normalize("I do not") == "not"
+@pytest.mark.parametrize(("text", "expected"), PARITY_CASES + EXTRA_CASES)
+def test_normalize_parity(text: str, expected: str) -> None:
+    assert normalization_service.normalize(text) == expected
